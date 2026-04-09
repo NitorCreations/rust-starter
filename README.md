@@ -1,6 +1,6 @@
 # Rust project starter
 
-Empty Rust project with
+Rust starter example project.
 
 ## Build
 

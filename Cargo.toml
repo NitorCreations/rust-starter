@@ -18,7 +18,7 @@ unsafe_code = "deny"
 enum_glob_use = "deny"
 
 # This should be deny for production-quality code,
-# but allow for starting out to make things a bit easier
+# but allow for starting out to make things a bit easier at first
 unwrap_used = "allow"
 
 nursery = { level = "warn", priority = -1 }
