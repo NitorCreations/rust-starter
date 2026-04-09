@@ -1,5 +1,5 @@
 //! Cargo build script — runs before compilation.
-//! This is completely optional and not needed for normal projects or builds.
+//! This is completely optional and not needed for your average project or builds.
 //!
 //! Added here to demonstrate the build script usage for compile-time constants or generated code.
 //! Gathers build metadata and exposes them as compile-time env vars
@@ -12,7 +12,7 @@ fn main() {
     let name = std::env::var("CARGO_PKG_NAME").expect("CARGO_PKG_NAME not set");
     let version = std::env::var("CARGO_PKG_VERSION").expect("CARGO_PKG_VERSION not set");
 
-    // `Command` spawns an external process (builder pattern).
+    // `Command` spawns an external process.
     // `.output()` returns `Result<Output, Error>`.
     // `.map_or_else(on_err, on_ok)` handles both cases without a `match` block.
     // `String::from_utf8_lossy` converts bytes to a string, replacing invalid UTF-8.

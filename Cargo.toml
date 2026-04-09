@@ -1,4 +1,5 @@
 [package]
+# https://doc.rust-lang.org/cargo/reference/manifest.html
 name = "rust-starter"
 version = "0.1.0"
 edition = "2024"
@@ -6,15 +7,25 @@ edition = "2024"
 [dependencies]
 
 [profile.release]
+# Enable link-time optimization.
+# This can improve performance and reduce binary size,
+# but increases compilation time (a lot).
 lto = true
 # https://doc.rust-lang.org/rustc/codegen-options/index.html#codegen-units
 codegen-units = 1
 
 [lints.rust]
+# Compiler gives an error for unsafe code usage,
+# to communicate that unsafe code should not be used in this project.
+# The "deny" option still allows unsafe code to be used,
+# but only when marking it with an `#[allow(unsafe_code)]` attribute.
+# "forbid" will deny all usages even with allow attributes.
 unsafe_code = "deny"
 
 [lints.clippy]
 # https://rust-lang.github.io/rust-clippy/master/index.html
+
+# https://rust-lang.github.io/rust-clippy/master/index.html?search=enum#enum_glob_use
 enum_glob_use = "deny"
 
 # This should be deny for production-quality code,
