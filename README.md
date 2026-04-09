@@ -1,5 +1,7 @@
 # Rust project starter
 
+Empty Rust project with
+
 ## Build
 
 ```shell
@@ -107,4 +109,5 @@ cargo clean
 
 > [!TIP]
 > Pro-tip: add this shell alias for running everything with one command:
+>
 > `cargocheck='cargo fmt && cargo clippy --no-deps --fix --allow-dirty && cargo fmt && cargo build && cargo test'`
