@@ -111,3 +111,19 @@ cargo clean
 > Pro-tip: add this shell alias for running everything with one command:
 >
 > `cargocheck='cargo fmt && cargo clippy --no-deps --fix --allow-dirty && cargo fmt && cargo build && cargo test'`
+
+## Pre-commit Hooks
+
+This project uses [pre-commit](https://pre-commit.com/)
+to run formatting and linting checks before each commit.
+
+```shell
+# Install pre-commit
+brew install pre-commit
+
+# Set up the hooks to run on git commit
+pre-commit install
+
+# Run all hooks manually against all files
+pre-commit run --all-files
+```
