@@ -1,0 +1,4 @@
+[build]
+# This instructs rustc to generate code specifically for a particular processor.
+# https://doc.rust-lang.org/rustc/codegen-options/index.html?highlight=target-cpu#target-cpu
+rustflags = ["-C", "target-cpu=native"]

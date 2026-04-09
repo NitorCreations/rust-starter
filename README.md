@@ -1,0 +1,110 @@
+# Rust project starter
+
+## Build
+
+```shell
+# Compile the project (debug mode)
+cargo build
+
+# Compile with optimizations (release mode)
+cargo build --release
+
+# Compile and run
+cargo run
+```
+
+## Formatting
+
+```shell
+# Format code
+cargo fmt
+```
+
+## Linting
+
+[Clippy](https://doc.rust-lang.org/clippy/) is the official Rust linter.
+
+```shell
+# Run clippy
+cargo clippy
+
+# Auto-fix
+cargo clippy --no-deps --fix --allow-dirty
+```
+
+## Tests
+
+Cargo comes with a comprehensive test runner
+
+```shell
+# Run all tests with standard cargo test
+cargo test
+```
+
+[cargo-nextest](https://nexte.st/) is an alternative with prettier output and some extra features like code coverage.
+
+```shell
+cargo install --locked cargo-nextest
+
+# Run tests with nextest
+cargo nextest run
+```
+
+### Code Coverage
+
+Code coverage is generated using [cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov).
+
+```shell
+cargo install --locked cargo-llvm-cov
+```
+
+```shell
+# Run tests with coverage (text output)
+cargo llvm-cov nextest
+
+# Generate HTML coverage report
+cargo llvm-cov nextest --html
+
+# Generate and open HTML report in browser
+cargo llvm-cov nextest --html --open
+```
+
+The HTML report is generated in `target/llvm-cov/html/`.
+
+## Useful Cargo Commands
+
+```shell
+# Add a dependency
+cargo add serde
+
+# Add a dependency with features
+cargo add serde --features derive
+
+# Add a dev-only dependency
+cargo add --dev assert_cmd
+
+# Remove a dependency
+cargo remove serde
+
+# Update dependencies to latest compatible versions (only updates Cargo.lock)
+cargo update
+
+# Upgrade dependency version requirements in Cargo.toml
+# Requires cargo-edit: cargo install cargo-edit
+cargo upgrade
+# Update major versions / breaking changes
+cargo upgrade --incompatible
+
+# View dependency tree
+cargo tree
+
+# Generate and open documentation for your project and dependencies
+cargo doc --open
+
+# Clean build artifacts
+cargo clean
+```
+
+> [!TIP]
+> Pro-tip: add this shell alias for running everything with one command:
+> `cargocheck='cargo fmt && cargo clippy --no-deps --fix --allow-dirty && cargo fmt && cargo build && cargo test'`

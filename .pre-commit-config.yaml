@@ -1,0 +1,35 @@
+exclude: ^(.idea|.vscode)/
+fail_fast: false
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v6.0.0"
+    # https://github.com/pre-commit/pre-commit-hooks
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: rust-fmt
+        name: cargo fmt format
+        description: Run cargo fmt on files included in the commit.
+        entry: cargo fmt
+        pass_filenames: false
+        types: [file, rust]
+        language: system
+
+      - id: rust-clippy
+        name: cargo clippy lint
+        description: Run cargo clippy on files included in the commit.
+        entry: cargo clippy -- -Dwarnings
+        pass_filenames: false
+        types: [file, rust]
+        language: system
