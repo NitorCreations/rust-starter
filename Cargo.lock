@@ -3,5 +3,14 @@
 version = 4
 
 [[package]]
+name = "fixed_deque"
+version = "1.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ed3a26d9947ddfdca8fa047493da227586b2a8296f93cbc0507792f19685a27"
+
+[[package]]
 name = "rust-starter"
 version = "0.1.0"
+dependencies = [
+ "fixed_deque",
+]

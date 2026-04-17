@@ -6,4 +6,5 @@ mod version;
 fn main() {
     println!("Hello, world!");
     println!("{}", version::VERSION_STRING);
+    println!("Hello, world!");
 }
