@@ -112,18 +112,20 @@ cargo clean
 >
 > `cargocheck='cargo fmt && cargo clippy --no-deps --fix --allow-dirty && cargo fmt && cargo build && cargo test'`
 
-## Pre-commit Hooks
+## Commit Hooks
 
-This project uses [pre-commit](https://pre-commit.com/)
-to run formatting and linting checks before each commit.
+This project uses [prek](https://prek.j178.dev/)
+to run formatting and linting checks before each commit,
+replacing pre-commit.
 
 ```shell
-# Install pre-commit
-brew install pre-commit
+# Install prek
+brew install prek
 
-# Set up the hooks to run on git commit
-pre-commit install
+# Set up the hooks to run on git commit.
+# Use -f once if this repo already has an older Git hook shim installed.
+prek install -f
 
 # Run all hooks manually against all files
-pre-commit run --all-files
+prek run --all-files
 ```
