@@ -2,6 +2,19 @@
 
 Rust starter example project.
 
+## Install Rust
+
+```shell
+# Install rustup via Homebrew
+brew install rustup
+
+# Install the Rust toolchain and setup shell profile
+rustup-init
+
+# Update to latest stable Rust compiler and tools
+rustup update stable
+```
+
 ## Usage Example
 
 ```rust
