@@ -2,6 +2,21 @@
 
 Rust starter example project.
 
+## Usage Example
+
+```rust
+use rust_starter::{is_leap_year, days_in_month};
+
+// Check leap years
+assert!(is_leap_year(2024));
+assert!(!is_leap_year(2025));
+
+// Get the number of days in a month
+assert_eq!(days_in_month(2024, 2), Some(29));
+assert_eq!(days_in_month(2025, 2), Some(28));
+assert_eq!(days_in_month(2025, 4), Some(30));
+```
+
 ## Build
 
 ```shell
