@@ -6,7 +6,7 @@
 /// Full version string for display. `pub` = visible outside this module.
 /// `static` = fixed memory address for the program's lifetime (vs `const` which inlines at each use site).
 /// `&str` = borrowed string slice (pointer + length, no heap allocation).
-/// `env!()` = macro that reads env vars set by `build.rs`.
+/// `env!()` = a macro that reads env vars set by `build.rs`.
 pub static VERSION_STRING: &str = env!("VERSION_STRING");
 
 /// `#[expect(unused)]` suppresses "unused" variable warnings similar to `#[allow(unused)]`,
