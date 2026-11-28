@@ -1,15 +1,17 @@
 //! # Rust Starter
 //!
 //! A starter example project demonstrating common Rust patterns
-//! including date/time handling with [`chrono`] crate.
+//! including date/time handling with [`jiff`] crate.
 
 // Includes README.md content in the generated `cargo doc` documentation.
 // Any Rust code blocks in the README are compiled and run as doctests by `cargo test`.
 #![doc = include_str!("../README.md")]
 
-use chrono::{Datelike, NaiveDate};
+use jiff::civil::Date;
 
 /// Checks whether the given year is a leap year.
+///
+/// Returns `false` for years outside the range supported by [`jiff`] (`-9999..=9999`).
 ///
 /// # Examples
 ///
@@ -20,11 +22,13 @@ use chrono::{Datelike, NaiveDate};
 /// assert!(rust_starter::is_leap_year(2000));
 /// ```
 #[must_use]
-pub const fn is_leap_year(year: i32) -> bool {
-    NaiveDate::from_ymd_opt(year, 2, 29).is_some()
+pub fn is_leap_year(year: i32) -> bool {
+    first_day_of_month(year, 1).is_some_and(Date::in_leap_year)
 }
 
 /// Returns the number of days in the given month.
+///
+/// Returns `None` for an invalid month or a year outside the range supported by [`jiff`].
 ///
 /// # Examples
 ///
@@ -36,9 +40,16 @@ pub const fn is_leap_year(year: i32) -> bool {
 /// ```
 #[must_use]
 pub fn days_in_month(year: i32, month: u32) -> Option<u32> {
-    let first = NaiveDate::from_ymd_opt(year, month, 1)?;
-    let next = first.checked_add_months(chrono::Months::new(1))?.pred_opt()?;
-    Some(next.day())
+    let first_day = first_day_of_month(year, month)?;
+    u32::try_from(first_day.days_in_month()).ok()
+}
+
+/// Builds the first day of the given month,
+/// converting the arguments to the narrower integer types used by [`jiff`].
+fn first_day_of_month(year: i32, month: u32) -> Option<Date> {
+    let year = i16::try_from(year).ok()?;
+    let month = i8::try_from(month).ok()?;
+    Date::new(year, month, 1).ok()
 }
 
 #[cfg(test)]

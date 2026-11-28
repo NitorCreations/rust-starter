@@ -5,7 +5,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-chrono = "0.4.44"
+jiff = "1.0.3"
 
 [profile.release]
 # Enable link-time optimization.
